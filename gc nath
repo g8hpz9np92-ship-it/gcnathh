@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. G.C. Nath | Expert Medical Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a5f',
+                        secondary: '#2d5a87',
+                        accent: '#e8b84e',
+                        light: '#f8fafc',
+                        muted: '#64748b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1e3a5f 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #e8b84e;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        .testimonial-slider {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .testimonial-slide {
+            scroll-snap-align: start;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(232, 184, 78, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(232, 184, 78, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(232, 184, 78, 0); }
+        }
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="font-sans antialiased text-gray-800 bg-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-user-md text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-primary font-serif tracking-tight">Dr. G.C. Nath</h1>
+                        <p class="text-xs text-muted uppercase tracking-wider">Medical Practice</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-primary font-medium transition">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-primary font-medium transition">About</a>
+                    <a href="#services" class="nav-link text-gray-700 hover:text-primary font-medium transition">Services</a>
+                    <a href="#experience" class="nav-link text-gray-700 hover:text-primary font-medium transition">Experience</a>
+                    <a href="#testimonials" class="nav-link text-gray-700 hover:text-primary font-medium transition">Testimonials</a>
+                    <a href="#contact" class="bg-primary text-white px-6 py-2.5 rounded-full font-medium hover:bg-secondary transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Book Appointment
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-primary text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-white shadow-2xl z-50 p-8">
+            <button id="close-menu" class="absolute top-6 right-6 text-2xl text-gray-500 hover:text-primary">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="mt-16 space-y-6">
+                <a href="#home" class="block text-lg font-medium text-gray-800 hover:text-primary transition">Home</a>
+                <a href="#about" class="block text-lg font-medium text-gray-800 hover:text-primary transition">About</a>
+                <a href="#services" class="block text-lg font-medium text-gray-800 hover:text-primary transition">Services</a>
+                <a href="#experience" class="block text-lg font-medium text-gray-800 hover:text-primary transition">Experience</a>
+                <a href="#testimonials" class="block text-lg font-medium text-gray-800 hover:text-primary transition">Testimonials</a>
+                <a href="#contact" class="block bg-primary text-white text-center px-6 py-3 rounded-full font-medium mt-8">Book Appointment</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center hero-bg overflow-hidden">
+        <div class="blob bg-accent w-96 h-96 rounded-full top-20 -left-20"></div>
+        <div class="blob bg-secondary w-80 h-80 rounded-full bottom-20 right-20 animation-delay-2000"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="text-white space-y-8 scroll-reveal">
+                <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20">
+                    <span class="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+                    <span class="text-sm font-medium">Accepting New Patients</span>
+                </div>
+                
+                <h1 class="text-5xl lg:text-7xl font-serif font-bold leading-tight">
+                    Trusted Medical Care for 
+                    <span class="text-accent">Over 20 Years</span>
+                </h1>
+                
+                <p class="text-xl text-blue-100 max-w-lg leading-relaxed">
+                    Dr. G.C. Nath provides compassionate, evidence-based healthcare with a commitment to your wellbeing and long-term health outcomes.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="bg-accent text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        Schedule Consultation
+                    </a>
+                    <a href="#services" class="glass text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition">
+                        Our Services
+                    </a>
+                </div>
+
+                <div class="flex items-center space-x-8 pt-4">
+                    <div>
+                        <div class="text-3xl font-bold text-accent counter" data-target="20">0</div>
+                        <div class="text-sm text-blue-200">Years Experience</div>
+                    </div>
+                    <div class="w-px h-12 bg-white/20"></div>
+                    <div>
+                        <div class="text-3xl font-bold text-accent counter" data-target="15000">0</div>
+                        <div class="text-sm text-blue-200">Patients Treated</div>
+                    </div>
+                    <div class="w-px h-12 bg-white/20"></div>
+                    <div>
+                        <div class="text-3xl font-bold text-accent counter" data-target="99">0</div>
+                        <div class="text-sm text-blue-200">% Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative hidden lg:block scroll-reveal">
+                <div class="relative z-10">
+                    <div class="w-full aspect-square max-w-md mx-auto relative">
+                        <div class="absolute inset-0 bg-accent/20 rounded-3xl rotate-6"></div>
+                        <div class="absolute inset-0 bg-white/10 rounded-3xl -rotate-3 backdrop-blur-sm border border-white/20"></div>
+                        <div class="relative bg-gradient-to-br from-blue-100 to-blue-50 rounded-3xl p-8 h-full flex items-center justify-center overflow-hidden">
+                            <div class="text-center space-y-4">
+                                <div class="w-32 h-32 mx-auto bg-primary/10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user-md text-6xl text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-serif font-bold text-primary">Dr. G.C. Nath</h3>
+                                    <p class="text-muted">Senior Consultant</p>
+                                </div>
+                                <div class="flex justify-center space-x-2">
+                                    <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">MBBS</span>
+                                    <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">MD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Floating cards -->
+                <div class="absolute -top-8 right-0 bg-white rounded-2xl p-4 shadow-xl animate-bounce" style="animation-duration: 3s;">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">Available Today</p>
+                            <p class="text-xs text-muted">9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-12 -left-8 bg-white rounded-2xl p-4 shadow-xl animate-bounce" style="animation-duration: 4s;">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-star text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">4.9 Rating</p>
+                            <p class="text-xs text-muted">500+ Reviews</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="py-12 bg-white relative -mt-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="stat-card bg-light rounded-2xl p-6 text-center border border-gray-100">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-calendar-alt text-primary text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-primary mb-1 counter" data-target="20">0</div>
+                    <div class="text-sm text-muted">Years of Practice</div>
+                </div>
+                <div class="stat-card bg-light rounded-2xl p-6 text-center border border-gray-100">
+                    <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-yellow-700 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-primary mb-1 counter" data-target="15000">0</div>
+                    <div class="text-sm text-muted">Happy Patients</div>
+                </div>
+                <div class="stat-card bg-light rounded-2xl p-6 text-center border border-gray-100">
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-green-700 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-primary mb-1 counter" data-target="25">0</div>
+                    <div class="text-sm text-muted">Awards & Honors</div>
+                </div>
+                <div class="stat-card bg-light rounded-2xl p-6 text-center border border-gray-100">
+                    <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heartbeat text-red-700 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-primary mb-1 counter" data-target="99">0</div>
+                    <div class="text-sm text-muted">% Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative scroll-reveal">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-accent/20 rounded-3xl rotate-3"></div>
+                        <div class="relative bg-gray-100 rounded-3xl overflow-hidden aspect-[4/5]">
+                            <div class="absolute inset-0 bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                                <div class="text-center text-white p-8">
+                                    <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
+                                        <i class="fas fa-user-md text-5xl"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-serif font-bold mb-2">Dr. G.C. Nath</h3>
+                                    <p class="text-blue-200 mb-4">Senior Medical Consultant</p>
+                                    <div class="flex flex-wrap justify-center gap-2">
+                                        <span class="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">Internal Medicine</span>
+                                        <span class="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">General Practice</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 bg-white rounded-2xl p-6 shadow-xl max-w-xs hidden lg:block">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-quote-left text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 italic">"Every patient deserves personalized attention and the highest standard of medical care."</p>
+                                <p class="text-sm font-bold text-primary mt-2">- Dr. G.C. Nath</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 scroll-reveal">
+                    <div class="inline-flex items-center space-x-2 text-primary font-semibold">
+                        <span class="w-8 h-px bg-primary"></span>
+                        <span class="uppercase tracking-wider text-sm">About Dr. Nath</span>
+                    </div>
+                    
+                    <h2 class="text-4xl lg:text-5xl font-serif font-bold text-gray-900 leading-tight">
+                        Dedicated to Your Health & 
+                        <span class="text-primary">Wellbeing</span>
+                    </h2>
+                    
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        With over two decades of clinical experience, Dr. G.C. Nath has established himself as a trusted name in medical care. His approach combines cutting-edge medical knowledge with a deep sense of compassion, ensuring every patient receives comprehensive and personalized treatment.
+                    </p>
+                    
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Dr. Nath believes in preventive care and patient education, empowering individuals to take charge of their health. His practice is built on the foundation of trust, transparency, and clinical excellence.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fas fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Evidence-Based Care</h4>
+                                <p class="text-sm text-muted">Latest medical protocols</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fas fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Patient-Centered</h4>
+                                <p class="text-sm text-muted">Personalized treatment plans</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fas fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Holistic Approach</h4>
+                                <p class="text-sm text-muted">Mind & body wellness</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fas fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">24/7 Support</h4>
+                                <p class="text-sm text-muted">Emergency consultations</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <a href="#contact" class="inline-flex items-center space-x-2 text-primary font-semibold hover:text-secondary transition group">
+                            <span>Learn More About Our Practice</span>
+                            <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <div class="inline-flex items-center space-x-2 text-primary font-semibold mb-4">
+                    <span class="w-8 h-px bg-primary"></span>
+                    <span class="uppercase tracking-wider text-sm">Our Services</span>
+                    <span class="w-8 h-px bg-primary"></span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold text-gray-900 mb-6">
+                    Comprehensive Medical <span class="text-primary">Services</span>
+                </h2>
+                <p class="text-lg text-gray-600">
+                    From routine checkups to specialized treatments, we offer a full spectrum of healthcare services tailored to your needs.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 scroll-reveal group cursor-pointer">
+                    <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
+                        <i class="fas fa-stethoscope text-2xl text-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">General Consultation</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">Comprehensive health assessments, diagnosis, and treatment plans for acute and chronic conditions.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-primary text-xs"></i><span>Physical Examinations</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-primary text-xs"></i><span>Health Screenings</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-primary text-xs"></i><span>Preventive Care</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 scroll-reveal group cursor-pointer">
+                    <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-green-600 transition-colors duration-300">
+                        <i class="fas fa-heartbeat text-2xl text-green-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Cardiac Care</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">Expert evaluation and management of heart conditions, hypertension, and cardiovascular health.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-green-600 text-xs"></i><span>ECG & Monitoring</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-green-600 text-xs"></i><span>Blood Pressure Management</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-green-600 text-xs"></i><span>Cardiac Risk Assessment</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 scroll-reveal group cursor-pointer">
+                    <div class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-purple-600 transition-colors duration-300">
+                        <i class="fas fa-baby text-2xl text-purple-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Pediatric Care</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">Gentle, specialized healthcare for infants, children, and adolescents in a comforting environment.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-purple-600 text-xs"></i><span>Vaccinations</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-purple-600 text-xs"></i><span>Growth Monitoring</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-purple-600 text-xs"></i><span>Developmental Checks</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 scroll-reveal group cursor-pointer">
+                    <div class="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-600 transition-colors duration-300">
+                        <i class="fas fa-flask text-2xl text-red-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Diagnostic Services</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">In-house laboratory and imaging services for accurate and timely diagnosis of medical conditions.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-red-600 text-xs"></i><span>Blood Tests</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-red-600 text-xs"></i><span>Urine Analysis</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-red-600 text-xs"></i><span>Imaging Referrals</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 scroll-reveal group cursor-pointer">
+                    <div class="w-16 h-16 bg-yellow-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-yellow-500 transition-colors duration-300">
+                        <i class="fas fa-apple-alt text-2xl text-yellow-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Nutritional Counseling</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">Personalized diet and lifestyle guidance to manage weight, diabetes, and overall metabolic health.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-yellow-600 text-xs"></i><span>Diet Planning</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-yellow-600 text-xs"></i><span>Weight Management</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-yellow-600 text-xs"></i><span>Lifestyle Coaching</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 scroll-reveal group cursor-pointer">
+                    <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 transition-colors duration-300">
+                        <i class="fas fa-brain text-2xl text-teal-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Mental Wellness</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">Compassionate support for stress, anxiety, depression, and overall mental health management.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-teal-600 text-xs"></i><span>Counseling Sessions</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-teal-600 text-xs"></i><span>Stress Management</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-chevron-right text-teal-600 text-xs"></i><span>Sleep Disorder Care</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <div class="inline-flex items-center space-x-2 text-primary font-semibold mb-4">
+                    <span class="w-8 h-px bg-primary"></span>
+                    <span class="uppercase tracking-wider text-sm">Journey</span>
+                    <span class="w-8 h-px bg-primary"></span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold text-gray-900 mb-6">
+                    20+ Years of <span class="text-primary">Medical Excellence</span>
+                </h2>
+            </div>
+
+            <div class="relative">
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gray-200 hidden md:block"></div>
+                
+                <div class="space-y-12">
+                    <div class="relative scroll-reveal">
+                        <div class="md:flex items-center justify-between">
+                            <div class="md:w-5/12 md:text-right pr-8">
+                                <div class="bg-light rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition">
+                                    <span class="text-accent font-bold text-lg">2004 - 2008</span>
+                                    <h3 class="text-xl font-bold text-gray-900 mt-2">Medical Residency</h3>
+                                    <p class="text-gray-600 mt-2">Completed specialized training in Internal Medicine at a premier medical institution, gaining extensive clinical exposure.</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-primary rounded-full border-4 border-white shadow-lg hidden md:flex items-center justify-center z-10">
+                                <i class="fas fa-graduation-cap text-white"></i>
+                            </div>
+                            <div class="md:w-5/12 pl-8 mt-4 md:mt-0">
+                                <div class="bg-primary text-white rounded-2xl p-6 shadow-lg">
+                                    <div class="text-3xl font-bold mb-1">MBBS, MD</div>
+                                    <div class="text-blue-200">Internal Medicine</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative scroll-reveal">
+                        <div class="md:flex items-center justify-between">
+                            <div class="md:w-5/12 md:text-right pr-8 md:order-1 order-2">
+                                <div class="bg-primary text-white rounded-2xl p-6 shadow-lg">
+                                    <div class="text-3xl font-bold mb-1">Senior Resident</div>
+                                    <div class="text-blue-200">Government Hospital</div>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-accent rounded-full border-4 border-white shadow-lg hidden md:flex items-center justify-center z-10">
+                                <i class="fas fa-hospital text-white"></i>
+                            </div>
+                            <div class="md:w-5/12 pl-8 mt-4 md:mt-0 md:order-2 order-1">
+                                <div class="bg-light rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition">
+                                    <span class="text-accent font-bold text-lg">2008 - 2012</span>
+                                    <h3 class="text-xl font-bold text-gray-900 mt-2">Hospital Practice</h3>
+                                    <p class="text-gray-600 mt-2">Served as Senior Resident at a major government hospital, managing complex cases and mentoring junior doctors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative scroll-reveal">
+                        <div class="md:flex items-center justify-between">
+                            <div class="md:w-5/12 md:text-right pr-8">
+                                <div class="bg-light rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition">
+                                    <span class="text-accent font-bold text-lg">2012 - 2018</span>
+                                    <h3 class="text-xl font-bold text-gray-900 mt-2">Private Practice</h3>
+                                    <p class="text-gray-600 mt-2">Established independent clinic focusing on personalized patient care, preventive medicine, and community health.</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-secondary rounded-full border-4 border-white shadow-lg hidden md:flex items-center justify-center z-10">
+                                <i class="fas fa-clinic-medical text-white"></i>
+                            </div>
+                            <div class="md:w-5/12 pl-8 mt-4 md:mt-0">
+                                <div class="bg-primary text-white rounded-2xl p-6 shadow-lg">
+                                    <div class="text-3xl font-bold mb-1">5000+</div>
+                                    <div class="text-blue-200">Patients Treated</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative scroll-reveal">
+                        <div class="md:flex items-center justify-between">
+                            <div class="md:w-5/12 md:text-right pr-8 md:order-1 order-2">
+                                <div class="bg-primary text-white rounded-2xl p-6 shadow-lg">
+                                    <div class="text-3xl font-bold mb-1">15,000+</div>
+                                    <div class="text-blue-200">Lives Impacted</div>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-green-600 rounded-full border-4 border-white shadow-lg hidden md:flex items-center justify-center z-10">
+                                <i class="fas fa-award text-white"></i>
+                            </div>
+                            <div class="md:w-5/12 pl-8 mt-4 md:mt-0 md:order-2 order-1">
+                                <div class="bg-light rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition">
+                                    <span class="text-accent font-bold text-lg">2018 - Present</span>
+                                    <h3 class="text-xl font-bold text-gray-900 mt-2">Advanced Practice</h3>
+                                    <p class="text-gray-600 mt-2">Expanded practice with modern facilities, telemedicine services, and multidisciplinary care approach.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 bg-primary relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <div class="inline-flex items-center space-x-2 text-accent font-semibold mb-4">
+                    <span class="w-8 h-px bg-accent"></span>
+                    <span class="uppercase tracking-wider text-sm">Testimonials</span>
+                    <span class="w-8 h-px bg-accent"></span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold text-white mb-6">
+                    What Patients Say
+                </h2>
+            </div>
+
+            <div class="testimonial-slider flex overflow-x-auto pb-8 gap-6 snap-x snap-mandatory hide-scrollbar" style="scrollbar-width: none; -ms-overflow-style: none;">
+                <div class="testimonial-slide flex-shrink-0 w-full md:w-[400px] bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                    </div>
+                    <p class="text-white/90 text-lg leading-relaxed mb-6">"Dr. Nath has been our family physician for over 10 years. His diagnostic skills are exceptional, and he always takes time to explain everything thoroughly. Truly a doctor who cares."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Rajesh Sharma</h4>
+                            <p class="text-white/60 text-sm">Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-slide flex-shrink-0 w-full md:w-[400px] bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                    </div>
+                    <p class="text-white/90 text-lg leading-relaxed mb-6">"After struggling with chronic hypertension for years, Dr. Nath's treatment plan brought my condition under control within months. His holistic approach changed my life."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Priya Gupta</h4>
+                            <p class="text-white/60 text-sm">Teacher</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-slide flex-shrink-0 w-full md:w-[400px] bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                    </div>
+                    <p class="text-white/90 text-lg leading-relaxed mb-6">"The best pediatric care for my children. Dr. Nath is patient, kind, and incredibly knowledgeable. My kids actually look forward to their checkups!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Anita Patel</h4>
+                            <p class="text-white/60 text-sm">Homemaker</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-slide flex-shrink-0 w-full md:w-[400px] bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star text-accent"></i>
+                        <i class="fas fa-star-half-alt text-accent"></i>
+                    </div>
+                    <p class="text-white/90 text-lg leading-relaxed mb-6">"Professional, punctual, and profoundly caring. Dr. Nath's clinic is equipped with modern facilities, and his staff is always courteous. Highly recommended."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Vikram Mehta</h4>
+                            <p class="text-white/60 text-sm">Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center mt-8 space-x-2">
+                <button onclick="scrollTestimonials('left')" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition border border-white/20">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="scrollTestimonials('right')" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition border border-white/20">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Appointment Section -->
+    <section id="contact" class="py-24 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="scroll-reveal">
+                    <div class="inline-flex items-center space-x-2 text-primary font-semibold mb-4">
+                        <span class="w-8 h-px bg-primary"></span>
+                        <span class="uppercase tracking-wider text-sm">Contact Us</span>
+                    </div>
+                    <h2 class="text-4xl lg:text-5xl font-serif font-bold text-gray-900 mb-6">
+                        Book Your <span class="text-primary">Appointment</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Schedule a consultation with Dr. G.C. Nath. We offer both in-person visits and telemedicine appointments for your convenience.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Clinic Address</h4>
+                                <p class="text-gray-600">123 Medical Center Road, Health City, State - 123456</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Working Hours</h4>
+                                <p class="text-gray-600">Mon - Sat: 9:00 AM - 8:00 PM</p>
+                                <p class="text-gray-600">Sunday: 10:00 AM - 2:00 PM (Emergency Only)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Contact</h4>
+                                <p class="text-gray-600">+91 98765 43210</p>
+                                <p class="text-gray-600">contact@drgcnath.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white hover:bg-secondary transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white hover:bg-secondary transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white hover:bg-secondary transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white hover:bg-secondary transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-xl border border-gray-100 scroll-reveal">
+                    <form id="appointmentForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" placeholder="Doe">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" placeholder="john@example.com">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" placeholder="+91 98765 43210">
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Date</label>
+                                <input type="date" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Service Type</label>
+                                <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-white">
+                                    <option value="">Select Service</option>
+                                    <option value="general">General Consultation</option>
+                                    <option value="cardiac">Cardiac Care</option>
+                                    <option value="pediatric">Pediatric Care</option>
+                                    <option value="diagnostic">Diagnostic Services</option>
+                                    <option value="nutrition">Nutritional Counseling</option>
+                                    <option value="mental">Mental Wellness</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message (Optional)</label>
+                            <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition resize-none" placeholder="Describe your symptoms or concerns..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:bg-secondary transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+                            <span>Book Appointment</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div id="formSuccess" class="hidden mt-6 p-4 bg-green-50 border border-green-200 rounded-xl text-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-check text-green-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-green-800">Appointment Requested!</h3>
+                        <p class="text-green-600 text-sm mt-1">We will contact you shortly to confirm your booking.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-user-md text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold font-serif">Dr. G.C. Nath</h3>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider">Medical Practice</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Providing exceptional healthcare with compassion and clinical excellence for over 20 years.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#home" class="hover:text-accent transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-accent transition">About Dr. Nath</a></li>
+                        <li><a href="#services" class="hover:text-accent transition">Services</a></li>
+                        <li><a href="#experience" class="hover:text-accent transition">Experience</a></li>
+                        <li><a href="#contact" class="hover:text-accent transition">Book Appointment</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Services</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-accent transition">General Consultation</a></li>
+                        <li><a href="#" class="hover:text-accent transition">Cardiac Care</a></li>
+                        <li><a href="#" class="hover:text-accent transition">Pediatric Care</a></li>
+                        <li><a href="#" class="hover:text-accent transition">Diagnostics</a></li>
+                        <li><a href="#" class="hover:text-accent transition">Telemedicine</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe for health tips and updates.</p>
+                    <form class="flex" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-3 rounded-l-xl bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-primary text-sm">
+                        <button type="submit" class="bg-primary px-4 py-3 rounded-r-xl hover:bg-secondary transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm"> Dr. G.C. Nath. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-white transition text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition text-sm">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-secondary z-40">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backToTop.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Counter Animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        
+                        const updateCounter = () => {
+                            current += step;
+                            if (current < target) {
+                                counter.textContent = Math.floor(current).toLocaleString();
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target.toLocaleString() + (target === 99 ? '%' : '+');
+                            }
+                        };
+                        
+                        updateCounter();
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(el => {
+            counterObserver.observe(el.parentElement.parentElement);
+        });
+
+        // Testimonial Scroll
+        function scrollTestimonials(direction) {
+            const slider = document.querySelector('.testimonial-slider');
+            const scrollAmount = 420;
+            if (direction === 'left') {
+                slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // Form Submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            const success = document.getElementById('formSuccess');
+            
+            // Simulate form submission
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Processing...</span>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                form.style.display = 'none';
+                success.classList.remove('hidden');
+                success.classList.add('animate-pulse');
+                setTimeout(() => success.classList.remove('animate-pulse'), 1000);
+            }, 1500);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
